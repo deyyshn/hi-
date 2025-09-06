@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love & Flowers</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2rem;
+      color: white;
+      text-shadow: 0 0 15px #ff4d6d;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 77, 109, 0.8);
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .emoji {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      from { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>hi, kak yabess! ♡</h1>
+  <button id="loveBtn">Tap Aku ♡</button>
+
+  <script>
+    const btn = document.getElementById("loveBtn");
+    // Gambar love & bunga (pakai link emoji image online)
+    const IMAGES = [
+      "https://em-content.zobj.net/thumbs/240/apple/354/red-heart_2764-fe0f.png",
+      "https://em-content.zobj.net/thumbs/240/apple/354/sparkling-heart_1f496.png",
+      "https://em-content.zobj.net/thumbs/240/apple/354/rose_1f339.png",
+      "https://em-content.zobj.net/thumbs/240/apple/354/cherry-blossom_1f338.png",
+      "https://em-content.zobj.net/thumbs/240/apple/354/bouquet_1f490.png"
+    ];
+
+    function createEmoji() {
+      const emoji = document.createElement("img");
+      emoji.classList.add("emoji");
+      emoji.src = IMAGES[Math.floor(Math.random() * IMAGES.length)];
+      emoji.style.left = Math.random() * window.innerWidth + "px";
+      emoji.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 5000);
+    }
+
+    function makeRain() {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createEmoji, i * 150);
+      }
+    }
+
+    // klik/tap tombol
+    btn.addEventListener("pointerdown", makeRain);
+
+    // auto hujan tiap 3 detik
+    setInterval(() => {
+      for (let i = 0; i < 5; i++) {
+        createEmoji();
+      }
+    }, 3000);
+  </script>
+</body>
+</html>
